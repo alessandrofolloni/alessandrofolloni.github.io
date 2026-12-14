@@ -55,10 +55,10 @@ export const projects: Project[] = [
   },
   {
     slug: 'thesis',
-    kicker: "Research · Master's thesis",
+    kicker: "Research · GoatAI internship & master's thesis",
     title: '3D body reconstruction from multi-view video',
     summary:
-      'An end-to-end pipeline that turns four synchronised gym videos into a detailed SMPL-X body model: 2D keypoints, then 3D joints, then shape and pose parameters. It is the foundation for an AI coach that watches you train.',
+      'An end-to-end pipeline that turns four synchronised gym videos into a detailed SMPL-X body model: 2D keypoints, then 3D joints, then shape and pose parameters. Built during my computer-vision internship at GoatAI as the base for an AI coach that watches you train.',
     points: [
       'YOLOv8-pose extracts 2D keypoints from each camera, and a learned model fuses the views into a 3D skeleton.',
       'A Transformer regresses 188 SMPL-X parameters (pose, shape, hands and face) from the 3D joints.',
@@ -121,3 +121,16 @@ export const otherWork = [
     href: `${GH}/bargemini-renovation`,
   },
 ] as const;
+
+export const experience = [
+  { when: 'Sep 2025 — now', role: 'Software Developer', org: 'OT Consulting', text: 'Full-stack web development with Python, Vue and SQL, plus Git, Docker and cloud services.' },
+  { when: 'Oct 2024 — Jul 2025', role: 'Computer Science Teacher', org: 'Liceo Aldo Moro', text: 'Taught C++, Python, SQL and computer networks to high-school students.' },
+  { when: 'Mar 2024 — Dec 2024', role: 'Computer Vision Engineer (intern)', org: 'GoatAI', text: 'Built the pipeline that reconstructs a 3D human mesh from 4 camera views, and improved its accuracy by tuning pose estimation. PyTorch, W&B, SMPL, YOLO.' },
+  { when: 'Mar 2022 — Jun 2022', role: 'Software Engineer (intern)', org: 'S.I.DE Soft', text: 'Built RPA automations for core business processes and worked with cross-functional teams on UX and documentation.' },
+];
+
+export const education = [
+  { when: '2022 — 2025', title: 'MSc Artificial Intelligence', org: 'University of Bologna', text: 'Thesis: 3D Human Shape and Pose Estimation from Multi-view Images.' },
+  { when: 'Aug — Dec 2023', title: 'Exchange semester, Computer Science', org: 'UNC Chapel Hill', text: 'GPA 4.0 / 4.0 · Robotics, Video Recognition, Intelligent and Physical Systems.' },
+  { when: '2019 — 2022', title: 'BSc Computer Engineering', org: 'University of Modena and Reggio Emilia', text: '' },
+];
