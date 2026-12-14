@@ -1,0 +1,75 @@
+---
+import type { Project } from '../data/projects';
+import ProjectVisual from './ProjectVisual.astro';
+
+interface Props { project: Project; index: number }
+const { project, index } = Astro.props;
+const flip = index % 2 === 1;
+---
+<article class:list={['case', { flip }]} id={project.slug}>
+  <div class="text reveal">
+    <p class="mono"><span class="num">{String(index + 1).padStart(2, '0')}</span> {project.kicker}</p>
+    <h3>{project.title}</h3>
+    <p class="summary">{project.summary}</p>
+    <ul class="points">
+      {project.points.map((p) => <li>{p}</li>)}
+    </ul>
+    <dl class="metrics">
+      {project.metrics.map((m) => (
+        <div>
+          <dt>{m.value}</dt>
+          <dd>{m.label}</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="foot">
+      <div class="stack">{project.stack.map((s) => <span class="tag">{s}</span>)}</div>
+      <div class="links">
+        {project.links.map((l) => <a class="btn" href={l.href} target="_blank" rel="noopener">{l.label} ↗</a>)}
+      </div>
+    </div>
+  </div>
+  <div class="visual reveal">
+    <ProjectVisual slug={project.slug} />
+  </div>
+</article>
+
+<style>
+  .case {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding-block: clamp(3rem, 8vw, 6rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .case:last-child { border-bottom: 0; }
+  .flip .text { order: 2; }
+  .num { color: var(--accent); margin-right: 0.5rem; }
+  h3 { font-size: clamp(2rem, 4vw, 3rem); margin: 0.75rem 0 1rem; }
+  .summary { color: var(--text); font-size: 1.12rem; margin: 0 0 1.25rem; }
+  .points { margin: 0 0 2rem; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
+  .points li { color: var(--muted); padding-left: 1.2rem; position: relative; font-size: 0.98rem; }
+  .points li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 6px; height: 1px; background: var(--accent); }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0 0 2rem;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .metrics div { padding: 1rem 0.75rem 1rem 0; }
+  .metrics div + div { padding-left: 1rem; border-left: 1px solid var(--line); }
+  dt { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; }
+  dd { margin: 0.35rem 0 0; color: var(--faint); font-size: 0.82rem; line-height: 1.35; }
+
+  .foot { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+  .stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  @media (max-width: 900px) {
+    .case { grid-template-columns: 1fr; }
+    .flip .text { order: 0; }
+    .visual { order: -1; }
+  }
+</style>
